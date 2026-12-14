@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+_Nothing yet._
+
+## 0.1.0 — 2026-12-14
+
+- The first version published on crates.io, as `ichnos`. It is the
+  prototype as it stands, with no promise from one version to the next.
 - The project is renamed from skopos to ichnos, since the name skopos is
   taken on crates.io: the crate, the `ichnos` command, the `ichnos.*` schema of
   every report and of the `ichnos.event.v1` input, and the default ledger, now

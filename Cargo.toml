@@ -1,12 +1,17 @@
 [package]
 name = "ichnos"
-version = "0.1.0-prototype"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Observed context acquisition for grounded software agents"
 license = "MIT"
 repository = "https://github.com/agent-grounds/ichnos"
-publish = false
+readme = "README.md"
+keywords = ["agents", "profiling", "context", "provenance", "knowledge-graph"]
+categories = ["command-line-utilities", "development-tools::profiling"]
+# The published crate is the command, not the repository: its specs, tests and
+# examples stay in the checkout.
+include = ["/src/**", "/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE"]
 
 [dependencies]
 anyhow = "1"
