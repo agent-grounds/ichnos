@@ -11,7 +11,8 @@ project from the reads they leave behind.
 ## Try the prototype
 
 Requires Rust 1.85 or newer. SQLite is bundled; no database server or API key is
-needed. From a checkout:
+needed. Install a published version with `cargo install ichnos --locked`, or run
+it from a checkout:
 
 ```bash
 cargo run -- import-pi examples/pi-session.jsonl \
@@ -188,4 +189,5 @@ checks using locally installed tools. Work in branch worktrees. [§FS-developmen
 
 See [architecture](docs/architecture/ledger.md) ([§AR-ledger](docs/architecture/ledger.md#ar-ledger-offline-events-and-derived-reports)), the
 [validation roadmap](docs/roadmap.md) ([§RM-validation](docs/roadmap.md#rm-validation-earn-the-next-prototype-stage)), and the
-[research rationale](docs/research.md). MIT licensed; the crate is not published.
+[research rationale](docs/research.md). MIT licensed. Versions are published on crates.io as `ichnos`, as an experiment
+with no promise from one version to the next.
