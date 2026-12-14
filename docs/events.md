@@ -1,6 +1,6 @@
 # Event format
 
-The Rust wire types and their validation implement `skopos.event.v1`.
+The Rust wire types and their validation implement `ichnos.event.v1`.
 Fields accepting null preserve missing information; unknown fields are rejected,
 including raw content. Each JSONL line contains one event. [§FS-events](../requirements.md#fs-events-versioned-observations)
 
@@ -8,7 +8,7 @@ For example, an adapter that recorded a tool's exact source slice may emit:
 
 ```json
 {
-  "schema": "skopos.event.v1",
+  "schema": "ichnos.event.v1",
   "event_id": "producer-unique-observation-id",
   "run_id": "invocation-42",
   "task_id": "ticket-17",
@@ -43,7 +43,7 @@ For example, an adapter that recorded a tool's exact source slice may emit:
 
 Flatten the example to one line before importing. Null fingerprints are legal
 but cannot establish identical returned-text candidates. Ground references are
-opaque historical identities; Skopos does not resolve the illustrative reference
+opaque historical identities; Ichnos does not resolve the illustrative reference
 against a live repository. Requested ranges may have a null end; delivered ranges
 are one-based and inclusive with a known end. [§FS-events.2](../requirements.md#2-reads-and-edits) [§FS-analysis.1](../requirements.md#1-per-run-reports)
 

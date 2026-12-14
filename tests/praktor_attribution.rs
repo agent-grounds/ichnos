@@ -51,7 +51,7 @@ fn the_agent_option_names_every_session_for_views_to_select() {
     assert!(!events.is_empty() && events.iter().all(|e| e["agent_id"] == "implement"));
     let view = |command: &str, agent: &str| {
         let args = [command, "--repository", "demo/work", "--any-revision"];
-        let run = site.skopos(&[&args[..], &["--agent", agent]].concat(), None);
+        let run = site.ichnos(&[&args[..], &["--agent", agent]].concat(), None);
         assert!(run.ok, "{}", run.err);
         run.out
     };
@@ -63,7 +63,7 @@ fn the_agent_option_names_every_session_for_views_to_select() {
     assert_eq!(view("corpus", "review")["runs"], 0);
     assert_eq!(view("graph", "review")["samples"], 0);
     let related = ["related", "notes/plan.md", "--repository", "demo/work"];
-    let related = site.skopos(
+    let related = site.ichnos(
         &[&related[..], &["--any-revision", "--agent", "review"]].concat(),
         None,
     );
@@ -75,7 +75,7 @@ fn the_agent_option_names_every_session_for_views_to_select() {
     );
     // A run keeps one agent: another name for a stored session is a conflict.
     for other in [&["--agent", "review"][..], &[]] {
-        let again = site.skopos(
+        let again = site.ichnos(
             &[&["import-praktor", "-"][..], other].concat(),
             Some(&site.stream(READ)),
         );
@@ -235,7 +235,7 @@ fn a_moved_checkout_is_found_where_it_lives_now() {
     assert_eq!(reads(&events, "notes/plan.md").len(), 1);
     assert!(
         !site
-            .skopos(&["import-praktor", "-", "--moved", "relative=/x"], Some(""))
+            .ichnos(&["import-praktor", "-", "--moved", "relative=/x"], Some(""))
             .ok
     );
 }
@@ -345,7 +345,7 @@ fn an_undated_first_event_keeps_its_instant_as_the_session_grows() {
 
 #[test]
 fn a_remote_url_is_reduced_to_its_owner_and_name() {
-    use skopos::checkout::repository_of;
+    use ichnos::checkout::repository_of;
     for (url, repository) in [
         (
             "https://reader:secret@example.invalid/demo/work.git",

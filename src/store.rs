@@ -158,7 +158,7 @@ fn ingest(
     }
     tx.commit()?;
     let result = ImportResult {
-        schema: "skopos.import.v1",
+        schema: "ichnos.import.v1",
         inserted: merged.added.len(),
         duplicates: merged.duplicates,
     };
@@ -168,7 +168,7 @@ fn ingest(
 pub fn load(path: &Path) -> Result<Vec<Event>> {
     ensure!(
         path.is_file(),
-        "ledger not found at {}; run skopos import first",
+        "ledger not found at {}; run ichnos import first",
         path.display()
     );
     let connection = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)

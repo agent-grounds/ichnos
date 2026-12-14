@@ -86,7 +86,7 @@ pub fn report(
     let eligible_spans = candidates.len();
     let candidates: Vec<_> = candidates.into_iter().take(limit).map(|c| c.4).collect();
     Ok(json!({
-        "schema": "skopos.splits.v1", "repository": repository, "revision": revision,
+        "schema": "ichnos.splits.v1", "repository": repository, "revision": revision,
         "min_tasks": min_tasks, "limit": limit, "reports_considered": selected.len(),
         "distinct_tasks_reporting": tasks.len(), "abstaining_reports": abstentions,
         "nominated_spans": nominated_spans, "eligible_spans": eligible_spans, "candidates": candidates,

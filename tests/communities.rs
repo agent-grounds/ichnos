@@ -3,11 +3,11 @@
 mod common;
 
 use common::*;
-use skopos::classes::Classes;
-use skopos::communities::{self, Community};
-use skopos::event::*;
-use skopos::graph::{self, Edge, Options};
-use skopos::selection::{Evidence, Revisions, Scope};
+use ichnos::classes::Classes;
+use ichnos::communities::{self, Community};
+use ichnos::event::*;
+use ichnos::graph::{self, Edge, Options};
+use ichnos::selection::{Evidence, Revisions, Scope};
 
 fn options(min_support: usize, min_tasks: usize, min_lift: f64, communities: bool) -> Options {
     Options {

@@ -2,9 +2,9 @@
 //! §FS-ledger.2 §FS-analysis.2.1 §FS-analysis.3 §FS-analysis.5 §FS-analysis.8
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
-use skopos::classes::{Class, Classes};
-use skopos::selection::{Agents, Evidence, Revisions, Scope};
-use skopos::sets::Member;
+use ichnos::classes::{Class, Classes};
+use ichnos::selection::{Agents, Evidence, Revisions, Scope};
+use ichnos::sets::Member;
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -13,7 +13,7 @@ use std::path::PathBuf;
     about = "Profile observed context acquisition; experimental, offline, JSON output"
 )]
 pub(crate) struct Cli {
-    #[arg(long, global = true, default_value = ".skopos/ledger.sqlite3")]
+    #[arg(long, global = true, default_value = ".ichnos/ledger.sqlite3")]
     pub(crate) db: PathBuf,
     #[command(subcommand)]
     pub(crate) command: Command,
@@ -21,7 +21,7 @@ pub(crate) struct Cli {
 
 #[derive(Subcommand)]
 pub(crate) enum Command {
-    /// Atomically import normalized skopos.event.v1 JSONL (use - for stdin).
+    /// Atomically import normalized ichnos.event.v1 JSONL (use - for stdin).
     Import { file: String },
     /// Import one branch of a frozen Pi v3 session (recorded tool returns only).
     ImportPi {

@@ -95,7 +95,7 @@ pub fn parse(reader: impl BufRead) -> Result<Vec<Feedback>> {
 
 fn shape(report: &Feedback) -> Result<()> {
     ensure!(
-        report.schema == "skopos.feedback.v1",
+        report.schema == "ichnos.feedback.v1",
         "unsupported feedback schema"
     );
     for value in [

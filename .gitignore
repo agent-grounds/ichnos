@@ -1,5 +1,5 @@
 /target/
-/.skopos/
+/.ichnos/
 /panta/
 *.sqlite3
 *.sqlite3-shm

@@ -5,12 +5,12 @@ mod cli;
 use anyhow::{Context, Result};
 use clap::Parser;
 use cli::{Cli, Command, Selection};
-use serde_json::{Value, json};
-use skopos::sets::Sets;
-use skopos::{
+use ichnos::sets::Sets;
+use ichnos::{
     checkout, corpus, feedback, graph, parse_events, pi, praktor, praktor_import, praktor_map,
     preload, report, sections, splits, store, validation,
 };
+use serde_json::{Value, json};
 use std::{
     collections::BTreeSet,
     fs::File,
@@ -19,7 +19,7 @@ use std::{
 };
 
 fn associations(
-    events: &[skopos::event::Event],
+    events: &[ichnos::event::Event],
     selection: Selection,
     communities: bool,
 ) -> Result<graph::Graph> {
@@ -67,7 +67,7 @@ fn import_praktor(
         praktor_import::place(held, incoming, &mut unsealed)
     })?;
     mapped.unseal(&unsealed);
-    let mut output = json!({"schema":"skopos.import-praktor.v1", "inserted":stored.inserted,
+    let mut output = json!({"schema":"ichnos.import-praktor.v1", "inserted":stored.inserted,
         "duplicates":stored.duplicates, "repeated":repeated});
     output.as_object_mut().expect("a JSON object").extend(
         serde_json::to_value(&mapped)?
@@ -124,7 +124,7 @@ fn execute(cli: Cli) -> Result<Value> {
     Ok(match cli.command {
         Command::Reads { run } => {
             report::run(&events, &run)?;
-            json!({"schema":"skopos.reads.v1", "run_id":run,
+            json!({"schema":"ichnos.reads.v1", "run_id":run,
                 "events":events.iter().filter(|event| event.run_id == run).collect::<Vec<_>>()})
         }
         Command::Report { run } => serde_json::to_value(report::run(&events, &run)?)?,
@@ -136,7 +136,7 @@ fn execute(cli: Cli) -> Result<Value> {
                     - i128::from(before.totals.known_returned_bytes),
             )
             .context("byte delta exceeds the supported JSON integer range")?;
-            json!({"schema":"skopos.compare.v1", "before":before, "after":after,
+            json!({"schema":"ichnos.compare.v1", "before":before, "after":after,
                 "known_returned_bytes_delta":delta,
                 "interpretation":"Descriptive comparison; tasks, coverage, and outcomes may differ. Not billed cost."})
         }
@@ -148,7 +148,7 @@ fn execute(cli: Cli) -> Result<Value> {
                     "complete":profile.complete,"asserted_outcome":profile.asserted_outcome,
                     "reads":profile.totals.reads}))
             }).collect::<Result<_>>()?;
-            json!({"schema":"skopos.status.v1","events":events.len(),"runs":runs})
+            json!({"schema":"ichnos.status.v1","events":events.len(),"runs":runs})
         }
         Command::Related { path, selection } => {
             validation::relative_path(&path)?;
@@ -230,7 +230,7 @@ fn main() {
         println!();
         Ok(())
     }) {
-        eprintln!("skopos: {error:#}");
+        eprintln!("ichnos: {error:#}");
         std::process::exit(1);
     }
 }

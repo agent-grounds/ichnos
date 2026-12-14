@@ -2,7 +2,7 @@
 
 mod common;
 use common::*;
-use skopos::{event::*, feedback::*, splits};
+use ichnos::{event::*, feedback::*, splits};
 use std::slice::from_ref;
 
 fn source(run: &str) -> Event {
@@ -19,7 +19,7 @@ fn source(run: &str) -> Event {
 
 fn feedback(e: &Event) -> Feedback {
     Feedback {
-        schema: "skopos.feedback.v1".into(),
+        schema: "ichnos.feedback.v1".into(),
         feedback_id: format!("feedback:{}", e.run_id),
         run_id: e.run_id.clone(),
         repository: e.repository.clone(),
@@ -268,11 +268,11 @@ fn cli_joins_sidecar_without_mutating_ledger_and_errors_without_partial_output()
     let sidecar = dir.path().join("feedback.jsonl");
     let e = source("r");
     let report = feedback(&e);
-    skopos::store::import(&db, &complete(vec![e])).unwrap();
+    ichnos::store::import(&db, &complete(vec![e])).unwrap();
     std::fs::write(&sidecar, serde_json::to_string(&report).unwrap()).unwrap();
     let before = std::fs::read(&db).unwrap();
     let invoke = || {
-        Command::new(env!("CARGO_BIN_EXE_skopos"))
+        Command::new(env!("CARGO_BIN_EXE_ichnos"))
             .arg("--db")
             .arg(&db)
             .arg("split-candidates")
@@ -295,7 +295,7 @@ fn cli_joins_sidecar_without_mutating_ledger_and_errors_without_partial_output()
         String::from_utf8_lossy(&output.stderr)
     );
     let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert_eq!(result["schema"], "skopos.splits.v1");
+    assert_eq!(result["schema"], "ichnos.splits.v1");
     assert_eq!(
         result["candidates"][0]["evidence"][0]["range_evidence"],
         "exact_delivered"

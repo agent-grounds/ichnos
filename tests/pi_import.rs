@@ -2,8 +2,8 @@
 mod common;
 
 use common::*;
+use ichnos::{event::*, pi, report};
 use serde_json::{Value, json};
-use skopos::{event::*, pi, report};
 use std::io::Cursor;
 
 fn lines(values: &[Value]) -> String {

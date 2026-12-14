@@ -1,4 +1,4 @@
-//! Map one attributed praktor session onto `skopos.event.v1`, counting what v1
+//! Map one attributed praktor session onto `ichnos.event.v1`, counting what v1
 //! cannot hold. §FS-praktor.3
 //!
 //! An observation's ID hashes its praktor identity, never its run, so a copy of a
@@ -20,7 +20,7 @@ pub struct Options {
     pub complete: bool,
 }
 
-/// What one session's stream held, by how skopos took it. §FS-praktor.3
+/// What one session's stream held, by how ichnos took it. §FS-praktor.3
 #[derive(Debug, Default, Serialize)]
 pub struct Observed {
     pub recorded_reads: u64,

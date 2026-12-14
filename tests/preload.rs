@@ -2,11 +2,11 @@
 mod common;
 
 use common::*;
-use skopos::classes::Classes;
-use skopos::event::*;
-use skopos::preload::{self, Options, Spread};
-use skopos::selection::{Agents, Evidence, Revisions, Scope};
-use skopos::sets::Sets;
+use ichnos::classes::Classes;
+use ichnos::event::*;
+use ichnos::preload::{self, Options, Spread};
+use ichnos::selection::{Agents, Evidence, Revisions, Scope};
+use ichnos::sets::Sets;
 
 fn at(mut event: Event, step: u64) -> Event {
     event.step = step;
@@ -43,7 +43,7 @@ fn fixture() -> Vec<Event> {
             }),
     );
     events.push(read("partial", 1, "a"));
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
     events
 }
 
@@ -66,7 +66,7 @@ fn any() -> Scope {
 fn every_lineage_is_a_sample_and_first_steps_are_per_sample() {
     let events = fixture();
     let result = preload::report(&events, &any(), &options(Evidence::Recorded)).unwrap();
-    assert_eq!(result.schema, "skopos.preload.v1");
+    assert_eq!(result.schema, "ichnos.preload.v1");
     assert_eq!(
         (result.samples, result.distinct_tasks, result.distinct_files),
         (4, 4, 3),
@@ -222,7 +222,7 @@ fn lineages() -> Vec<Event> {
     events.push(seal);
     events.extend(complete(vec![read("again", 1, "b")]));
     let events: Vec<_> = events.into_iter().map(shared).collect();
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
     events
 }
 

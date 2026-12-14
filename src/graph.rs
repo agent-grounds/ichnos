@@ -178,7 +178,7 @@ pub fn build(events: &[Event], scope: &Scope, options: &Options) -> Result<Graph
             .then_with(|| a.target.cmp(&b.target))
     });
     Ok(Graph {
-        schema: "skopos.graph.v1",
+        schema: "ichnos.graph.v1",
         repository: scope.repository.clone(),
         revision: scope.revisions.revision(),
         revision_selection: scope.revisions.selection(),

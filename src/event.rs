@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-pub const SCHEMA: &str = "skopos.event.v1";
+pub const SCHEMA: &str = "ichnos.event.v1";
 
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]

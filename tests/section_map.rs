@@ -2,7 +2,7 @@
 mod common;
 
 use common::sections::{MAP, SPEC, extent};
-use skopos::sections;
+use ichnos::sections;
 
 #[test]
 fn a_section_covers_its_own_runs_and_those_nested_under_it() {

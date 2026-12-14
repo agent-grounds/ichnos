@@ -3,11 +3,11 @@
 mod common;
 
 use common::*;
-use skopos::classes::Classes;
-use skopos::event::*;
-use skopos::preload::{self, Options, Spread};
-use skopos::selection::{Evidence, Revisions, Scope};
-use skopos::sets::{Counted, Member, Sets};
+use ichnos::classes::Classes;
+use ichnos::event::*;
+use ichnos::preload::{self, Options, Spread};
+use ichnos::selection::{Evidence, Revisions, Scope};
+use ichnos::sets::{Counted, Member, Sets};
 
 fn at(mut event: Event, step: u64) -> Event {
     event.step = step;

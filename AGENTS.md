@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Skopos is an experimental, local context profiler. Start at README.md and
+Ichnos is an experimental, local context profiler. Start at README.md and
 requirements.md. Preserve the distinction between recorded tool output and
 confirmed model submission; neither establishes causal use.
 

@@ -151,7 +151,7 @@ pub fn summarize(events: &[Event], scope: &Scope, limit: Option<usize>) -> Resul
             .then_with(|| a.agent_id.cmp(&b.agent_id))
     });
     Ok(Corpus {
-        schema: "skopos.corpus.v1",
+        schema: "ichnos.corpus.v1",
         repository: scope.repository.clone(),
         revision: scope.revisions.revision(),
         revision_selection: scope.revisions.selection(),

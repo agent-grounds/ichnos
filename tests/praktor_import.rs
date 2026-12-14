@@ -23,7 +23,7 @@ fn refuses_another_version_before_writing_anything() {
         .unwrap()
         .replacen("\"v\":1", "\"v\":2", 1);
     let mixed = stream.replacen(stream.lines().nth(1).unwrap(), &second, 1);
-    let refused = site.skopos(&["import-praktor", "-"], Some(&mixed));
+    let refused = site.ichnos(&["import-praktor", "-"], Some(&mixed));
     assert!(!refused.ok);
     assert!(
         refused.err.contains("unsupported praktor event version 2"),
@@ -33,13 +33,13 @@ fn refuses_another_version_before_writing_anything() {
     assert!(!site.db.exists(), "a refused stream creates no ledger");
 
     site.import(&site.stream("tool-bash.jsonl.events.jsonl"), &[]);
-    let before = site.skopos(&["status"], None).out;
+    let before = site.ichnos(&["status"], None).out;
     let all_two = stream.replace("\"v\":1", "\"v\":2");
-    assert!(!site.skopos(&["import-praktor", "-"], Some(&all_two)).ok);
+    assert!(!site.ichnos(&["import-praktor", "-"], Some(&all_two)).ok);
     let missing = stream.replacen("\"v\":1,", "", 1);
-    assert!(!site.skopos(&["import-praktor", "-"], Some(&missing)).ok);
+    assert!(!site.ichnos(&["import-praktor", "-"], Some(&missing)).ok);
     assert_eq!(
-        site.skopos(&["status"], None).out,
+        site.ichnos(&["status"], None).out,
         before,
         "nor changes one"
     );
@@ -52,21 +52,21 @@ fn refuses_events_out_of_place_and_ignores_what_v1_may_add() {
     let mut lines: Vec<_> = stream.lines().collect();
     let header = lines.remove(0);
     let orphan = format!("{}\n{header}\n", lines.join("\n"));
-    let refused = site.skopos(&["import-praktor", "-"], Some(&orphan));
+    let refused = site.ichnos(&["import-praktor", "-"], Some(&orphan));
     assert!(
         refused.err.contains("precedes every header"),
         "{}",
         refused.err
     );
     let trailing = format!("{stream}{}\n", lines[0]);
-    let refused = site.skopos(&["import-praktor", "-"], Some(&trailing));
+    let refused = site.ichnos(&["import-praktor", "-"], Some(&trailing));
     assert!(
         refused.err.contains("follows the end line"),
         "{}",
         refused.err
     );
     let bad_access = stream.replacen("\"access\":\"read\"", "\"access\":\"peek\"", 1);
-    assert!(!site.skopos(&["import-praktor", "-"], Some(&bad_access)).ok);
+    assert!(!site.ichnos(&["import-praktor", "-"], Some(&bad_access)).ok);
 
     let usage = json!({"v":1,"event":"usage","session":READ_SESSION,"tokens":{"input":3}});
     let added = format!("{header}\n{usage}\n{}", lines.join("\n")).replace(
@@ -123,7 +123,7 @@ fn reads_keep_ranges_and_digests_only_where_praktor_vouches_for_them() {
     );
     assert_eq!(reads(&events, "src/parse.rs").len(), 3);
 
-    let report = site.skopos(&["report", READ_SESSION], None).out;
+    let report = site.ichnos(&["report", READ_SESSION], None).out;
     assert_eq!(report["totals"]["reads"], 8);
     assert_eq!(report["import_coverage"][0]["failed_tool_results"], 1);
     assert_eq!(report["import_coverage"][0]["selected_entries"], 21);
@@ -152,7 +152,7 @@ fn a_file_imports_what_stdin_did_and_a_reimport_adds_nothing() {
     let first = site.import(&site.stream(READ), &["--complete"]);
     let path = site.dir.path().join("stream.jsonl");
     std::fs::write(&path, site.stream(READ)).unwrap();
-    let again = site.skopos(
+    let again = site.ichnos(
         &["import-praktor", path.to_str().unwrap(), "--complete"],
         None,
     );
@@ -189,7 +189,7 @@ fn shell_reads_are_inferred_changes_are_edits_and_searches_are_counted() {
         .filter(|e| e["data"]["kind"] == "edit")
         .collect();
     assert!(edits.iter().any(|e| e["data"]["path"] == "drafts/old.txt"));
-    let coverage = &site.skopos(&["report", run], None).out["import_coverage"][0];
+    let coverage = &site.ichnos(&["report", run], None).out["import_coverage"][0];
     // 8 unobserved + 10 unrecognized + 3 searches; 3 commands not shown to have run.
     assert_eq!(coverage["unsupported_tool_results"], 21);
     assert_eq!(coverage["failed_tool_results"], 3);
@@ -230,7 +230,7 @@ fn attachments_are_their_own_evidence_and_boundaries_open_an_epoch() {
     );
 
     let report = site
-        .skopos(&["files", session["run_id"].as_str().unwrap()], None)
+        .ichnos(&["files", session["run_id"].as_str().unwrap()], None)
         .out;
     assert_eq!(report["totals"]["reads"], 6);
 }
@@ -260,7 +260,7 @@ fn recorded_evidence_leaves_harness_attachments_out() {
             "demo/work",
             "--any-revision",
         ];
-        let run = site.skopos(
+        let run = site.ichnos(
             &[&args[..], &["--min-support", "1", "--evidence", evidence]].concat(),
             None,
         );
@@ -296,7 +296,7 @@ fn counts_that_sum_past_u64_refuse_the_stream() {
             1,
         )
         .replacen("\"unpaired_calls\":0", "\"unpaired_calls\":1", 1);
-    let refused = site.skopos(&["import-praktor", "-", "--complete"], Some(&huge));
+    let refused = site.ichnos(&["import-praktor", "-", "--complete"], Some(&huge));
     assert!(
         !refused.ok && refused.err.contains("exceed u64") && refused.err.contains(READ_SESSION),
         "{}",

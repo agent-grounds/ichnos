@@ -4,11 +4,11 @@ mod common;
 
 use common::sections::{MAP, SPEC};
 use common::*;
-use skopos::classes::{Classes, Folded};
-use skopos::event::*;
-use skopos::selection::{Evidence, Revisions, Scope};
-use skopos::sets::Sets;
-use skopos::{graph, preload, sections};
+use ichnos::classes::{Classes, Folded};
+use ichnos::event::*;
+use ichnos::selection::{Evidence, Revisions, Scope};
+use ichnos::sets::Sets;
+use ichnos::{graph, preload, sections};
 
 fn classes(specs: &[&str]) -> Classes {
     Classes::parse(&specs.iter().map(|s| s.to_string()).collect::<Vec<_>>()).unwrap()

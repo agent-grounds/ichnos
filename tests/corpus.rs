@@ -2,8 +2,8 @@
 mod common;
 
 use common::*;
-use skopos::selection::{Agents, Revisions, Scope};
-use skopos::{corpus, event::*, report};
+use ichnos::selection::{Agents, Revisions, Scope};
+use ichnos::{corpus, event::*, report};
 use std::collections::BTreeMap;
 
 type Sums = BTreeMap<String, BTreeMap<String, u64>>;
@@ -59,7 +59,7 @@ fn fixture() -> Vec<Event> {
         event.repository = "other".into();
     }));
     events.push(read("partial", 1, "a"));
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
     events
 }
 
@@ -85,7 +85,7 @@ fn exact_revision_sums_run_reports_and_excludes_partial_runs() {
     let events = fixture();
     let exact = Revisions::Exact("revision-1".into());
     let result = corpus::summarize(&events, &Scope::new("demo", exact), None).unwrap();
-    assert_eq!(result.schema, "skopos.corpus.v1");
+    assert_eq!(result.schema, "ichnos.corpus.v1");
     assert_eq!(
         (result.revision.as_deref(), result.revision_selection),
         (Some("revision-1"), "exact")
@@ -211,7 +211,7 @@ fn a_run_sealed_under_another_agent_still_counts_the_selected_one() {
     let mut events = complete(vec![read("mixed", 1, "a")]);
     let end = events.last_mut().unwrap();
     (end.agent_id, end.sequence) = ("closer".into(), 1);
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
     let only = Scope::new("demo", Revisions::Any).with_agents(Agents::new(["agent".to_string()]));
     let result = corpus::summarize(&events, &only, None).unwrap();
     assert_eq!(

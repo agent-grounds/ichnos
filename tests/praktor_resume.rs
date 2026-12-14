@@ -95,7 +95,7 @@ fn a_resumed_session_continues_its_run_in_one_stream_and_is_sealed_once() {
             json!([8, 7, 1, "2026-01-01T01:00:10Z", "run_end", null]),
         ]
     );
-    let report = site.skopos(&["report", SESSION], None).out;
+    let report = site.ichnos(&["report", SESSION], None).out;
     let coverage = &report["import_coverage"];
     assert_eq!(coverage.as_array().unwrap().len(), 1, "one summary");
     assert_eq!(
@@ -154,7 +154,7 @@ fn a_header_after_a_seal_or_under_another_agent_is_refused_by_session() {
     let resumed_only = stream(&resumed(&site), 1);
     let both = stream(&[first(&site), resumed(&site)].concat(), 2);
     for later in [resumed_only, both] {
-        let refused = site.skopos(&["import-praktor", "-", "--complete"], Some(&later));
+        let refused = site.ichnos(&["import-praktor", "-", "--complete"], Some(&later));
         assert!(
             !refused.ok
                 && refused.err.contains(&format!("run {SESSION} is sealed"))
@@ -163,7 +163,7 @@ fn a_header_after_a_seal_or_under_another_agent_is_refused_by_session() {
             refused.err
         );
     }
-    let other = site.skopos(
+    let other = site.ichnos(
         &["import-praktor", "-", "--agent", "review"],
         Some(&stream(&first(&site), 1)),
     );
@@ -176,7 +176,7 @@ fn a_header_after_a_seal_or_under_another_agent_is_refused_by_session() {
 
     let open = Site::new();
     open.import(&stream(&first(&open), 1), &[]);
-    let refused = open.skopos(
+    let refused = open.ichnos(
         &["import-praktor", "-", "--agent", "review"],
         Some(&stream(&resumed(&open), 1)),
     );
