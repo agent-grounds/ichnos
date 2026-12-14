@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The project is renamed from skopos to ichnos, since the name skopos is
+  taken on crates.io: the crate, the `ichnos` command, the `ichnos.*` schema of
+  every report and of the `ichnos.event.v1` input, and the default ledger, now
+  `.ichnos/ledger.sqlite3`. A ledger is unchanged by the rename: one written
+  under `.skopos/` opens with `--db .skopos/ledger.sqlite3`.
 - `import-praktor` refuses a stream whose coverage counts sum past 2^64 - 1
   before anything is written. Summing them panicked in a debug build and
   wrapped in a release build, which stored a wrong `import_summary`.
@@ -62,13 +67,13 @@
   reads only, and `path_classes` reports what each class matched. `related
   PATH` folds PATH like a read, and a mapped read a class respelled makes a
   `sections` join `approximate`.
-- New `sections` command (`skopos.sections.v1`): joins read line ranges to the
+- New `sections` command (`ichnos.sections.v1`): joins read line ranges to the
   lines each Grund declaration and section owns at `--map-revision`, from the
   NDJSON of `grund cover FILE --lines 1-N --format json` per scanned file. Per
   coordinate, the samples and reads whose delivered or requested range
   overlaps it, unranged reads counted as the whole file. `alignment` is
   `exact` only when `--revision` names the map's revision.
-- New `preload` command (`skopos.preload.v1`): for each file, the samples that
+- New `preload` command (`ichnos.preload.v1`): for each file, the samples that
   read it and their share of every selected session, the first read's step
   (minimum, median, maximum), how many first reads came by `--early N`, and the
   bytes its counted reads returned. It takes the scope of `corpus` and the
@@ -85,7 +90,7 @@
   `related` and `corpus` take `--agent ID`, repeatable, to count only those
   agents' events, and report the choice in `selected_agents`, null for every
   agent.
-- New `import-praktor FILE` (`-` for stdin, `skopos.import-praktor.v1`) imports
+- New `import-praktor FILE` (`-` for stdin, `ichnos.import-praktor.v1`) imports
   a `praktor events` v1 stream: reads, edits and context boundaries, with
   repository, worktree and revision derived by running git in each session's
   directory (`--moved FROM=TO` for a checkout that has moved). Another `v`
@@ -102,7 +107,7 @@
   `--revision`, and exactly one is required. Pooled output has a null
   `revision`, `revision_selection: "mixed"`, and lists the `revisions` counted;
   every graph now reports `revision_selection` and `revisions`.
-- New `corpus` command (`skopos.corpus.v1`): run reports summed per file and per
+- New `corpus` command (`ichnos.corpus.v1`): run reports summed per file and per
   `agent_id` across a repository's completed runs, with the same revision
   selection and an optional `--limit` on files.
 

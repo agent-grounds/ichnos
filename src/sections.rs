@@ -334,7 +334,7 @@ pub fn join(events: &[Event], map: &Map, scope: &Scope, options: &Options) -> Re
     // Line numbers hold only at the map's revision. §FS-analysis.7
     let exact = scope.revisions == Revisions::Exact(options.map_revision.clone()) && !respelled;
     Ok(Sections {
-        schema: "skopos.sections.v1",
+        schema: "ichnos.sections.v1",
         repository: scope.repository.clone(),
         revision: scope.revisions.revision(),
         revision_selection: scope.revisions.selection(),

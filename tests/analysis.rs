@@ -2,9 +2,9 @@
 mod common;
 
 use common::*;
-use skopos::classes::Classes;
-use skopos::selection::{Agents, Evidence, Revisions, Scope};
-use skopos::{event::*, graph, report};
+use ichnos::classes::Classes;
+use ichnos::selection::{Agents, Evidence, Revisions, Scope};
+use ichnos::{event::*, graph, report};
 
 fn associations(evidence: Evidence, min_support: usize) -> graph::Options {
     graph::Options {
@@ -47,7 +47,7 @@ fn rereads_respect_edits_compaction_agents_and_ranges() {
         after_reset,
         child,
     ]);
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
     let result = report::run(&events, "run").unwrap();
     assert_eq!(result.totals.reads, 5);
     assert_eq!(result.totals.identical_reread_candidates, 1);
@@ -139,7 +139,7 @@ fn an_agent_selection_counts_only_that_agents_samples() {
     }
     // The run ends under the child agent; the parent's samples still count.
     let events = complete(events);
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
     let only = |agent: &str| exact().with_agents(Agents::new([agent.to_string()]));
     let every = graph::build(&events, &exact(), &associations(Evidence::Recorded, 1)).unwrap();
     assert_eq!(
@@ -215,7 +215,7 @@ fn returned_evidence_counts_shell_reads_but_not_attachments() {
         attached(read("other", 1, "rules.md")),
         read("other", 2, "c"),
     ]));
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
     let lift = |graph: &graph::Graph| {
         let edge = graph
             .edges
@@ -264,7 +264,7 @@ fn inferred_evidence_and_pooled_revisions_are_explicit_opt_ins() {
         .iter_mut()
         .for_each(|event| event.revision = Some("revision-2".into()));
     events.extend(unknown.into_iter().chain(later));
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
 
     let recorded = graph::build(&events, &exact(), &associations(Evidence::Recorded, 1)).unwrap();
     assert_eq!(recorded.samples, 2);

@@ -2,15 +2,15 @@
 mod common;
 
 use common::*;
+use ichnos::event::{Exposure, Method};
 use serde_json::{Value, json};
-use skopos::event::{Exposure, Method};
 use std::{
     path::Path,
     process::{Command, Output},
 };
 
 fn invoke(db: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_skopos"))
+    Command::new(env!("CARGO_BIN_EXE_ichnos"))
         .arg("--db")
         .arg(db)
         .args(args)
@@ -84,7 +84,7 @@ fn import_query_reimport_graph_and_compare_use_the_persistent_ledger() {
         &db,
         &[&sections[..], &["--map-revision", "demo-rev"]].concat(),
     ));
-    assert_eq!(joined["schema"], "skopos.sections.v1");
+    assert_eq!(joined["schema"], "ichnos.sections.v1");
     assert_eq!(joined["alignment"], "exact");
     // One lineage, whose two epochs graph counts apart.
     assert_eq!(joined["samples"], 1);
@@ -191,7 +191,7 @@ fn revision_and_evidence_selections_are_explicit_on_the_cli() {
             .unwrap()
             .is_empty()
     );
-    // A negative lift reaches skopos's own refusal, and -0 is reported as 0.
+    // A negative lift reaches ichnos's own refusal, and -0 is reported as 0.
     let lift = |value: &str| {
         invoke(
             &db,
@@ -226,7 +226,7 @@ fn revision_and_evidence_selections_are_explicit_on_the_cli() {
         "1",
     ];
     let corpus = success(invoke(&db, &corpus));
-    assert_eq!(corpus["schema"], "skopos.corpus.v1");
+    assert_eq!(corpus["schema"], "ichnos.corpus.v1");
     assert_eq!(
         (corpus["runs"].clone(), corpus["distinct_files"].clone()),
         (json!(2), json!(2))
@@ -242,7 +242,7 @@ fn revision_and_evidence_selections_are_explicit_on_the_cli() {
         "returned",
     ];
     let preload = success(invoke(&db, &preload_args));
-    assert_eq!(preload["schema"], "skopos.preload.v1");
+    assert_eq!(preload["schema"], "ichnos.preload.v1");
     assert_eq!(
         (
             preload["samples"].clone(),

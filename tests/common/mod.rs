@@ -4,7 +4,7 @@
 pub mod praktor;
 pub mod sections;
 
-use skopos::event::*;
+use ichnos::event::*;
 
 pub fn read(run: &str, sequence: u64, path: &str) -> Event {
     Event {
@@ -73,8 +73,8 @@ pub fn inferred(mut event: Event, method: Method, exposure: Exposure) -> Event {
     event
 }
 
-pub fn pi_options() -> skopos::pi::Options {
-    skopos::pi::Options {
+pub fn pi_options() -> ichnos::pi::Options {
+    ichnos::pi::Options {
         repository: "demo".to_string(),
         run: "native".to_string(),
         task: "task".to_string(),

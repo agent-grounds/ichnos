@@ -208,7 +208,7 @@ pub fn report(events: &[Event], scope: &Scope, options: &Options) -> Result<Prel
     });
     files.truncate(options.limit.unwrap_or(usize::MAX));
     Ok(Preload {
-        schema: "skopos.preload.v1",
+        schema: "ichnos.preload.v1",
         repository: scope.repository.clone(),
         revision: scope.revisions.revision(),
         revision_selection: scope.revisions.selection(),

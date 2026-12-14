@@ -1,7 +1,7 @@
 # Ask agents about unused reads
 
 Agent recollection complements the acquisition log. It is not ground truth about
-what affected a model's decisions. Skopos keeps these nominations in a separate
+what affected a model's decisions. Ichnos keeps these nominations in a separate
 JSONL sidecar and joins them to recorded reads for split review. [§FS-feedback](../requirements.md#fs-feedback-agent-reported-unused-spans)
 
 ## End-of-task prompt
@@ -9,7 +9,7 @@ JSONL sidecar and joins them to recorded reads for split review. [§FS-feedback]
 Supply the completed run's identity and read-event metadata to the same agent
 that did the work. Collect its response before discarding that agent's context.
 Do not relaunch a fresh agent and call its reconstruction first-person feedback.
-The surrounding workflow collects the response; Skopos does not call a model.
+The surrounding workflow collects the response; Ichnos does not call a model.
 Seal/import the acquisition log before running the join. [§FS-feedback.1](../requirements.md#1-end-of-task-collection)
 
 > Looking back at this task, nominate up to five spans you read but believe did
@@ -31,7 +31,7 @@ Seal/import the acquisition log before running the join. [§FS-feedback.1](../re
 
 ```json
 {
-  "schema": "skopos.feedback.v1",
+  "schema": "ichnos.feedback.v1",
   "feedback_id": "run-42-worker-1-feedback",
   "run_id": "run-42",
   "repository": "example/project",

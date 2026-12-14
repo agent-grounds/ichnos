@@ -19,7 +19,7 @@ dependencies on their current behavior. [§GOAL-utility](goals.md#goal-utility-u
 The intended differentiation is the join between context observations, historical
 Grund sections, Rhei task/cost records, and controlled changes to project memory.
 Only the observation and descriptive-analysis parts are implemented initially.
-[§GRUND-skopos](grund.md#grund-skopos-project-memory-needs-empirical-feedback) [§RM-validation](roadmap.md#rm-validation-earn-the-next-prototype-stage)
+[§GRUND-ichnos](grund.md#grund-ichnos-project-memory-needs-empirical-feedback) [§RM-validation](roadmap.md#rm-validation-earn-the-next-prototype-stage)
 
 The Pi adapter follows the upstream
 [v3 session format](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/session-format.md).

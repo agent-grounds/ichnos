@@ -1,4 +1,4 @@
-//! A git checkout and the skopos binary over praktor's fixture streams. §FS-praktor
+//! A git checkout and the ichnos binary over praktor's fixture streams. §FS-praktor
 //!
 //! The fixtures record `/home/user/work`; each test puts a checkout of its own
 //! there, whose origin URL carries a credential that must never be kept.
@@ -79,9 +79,9 @@ impl Site {
             .replace(RECORDED, &self.root)
     }
 
-    /// Run skopos on this site's ledger, giving `stdin` when it is set.
-    pub fn skopos(&self, args: &[&str], stdin: Option<&str>) -> Run {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_skopos"))
+    /// Run ichnos on this site's ledger, giving `stdin` when it is set.
+    pub fn ichnos(&self, args: &[&str], stdin: Option<&str>) -> Run {
+        let mut child = Command::new(env!("CARGO_BIN_EXE_ichnos"))
             .arg("--db")
             .arg(&self.db)
             .args(args)
@@ -111,14 +111,14 @@ impl Site {
             .chain(extra)
             .copied()
             .collect();
-        let run = self.skopos(&args, Some(stream));
+        let run = self.ichnos(&args, Some(stream));
         assert!(run.ok, "{}", run.err);
         run.out
     }
 
     /// The events stored for `run`.
     pub fn events(&self, run: &str) -> Vec<Value> {
-        let reads = self.skopos(&["reads", run], None);
+        let reads = self.ichnos(&["reads", run], None);
         assert!(reads.ok, "{}", reads.err);
         reads.out["events"].as_array().unwrap().clone()
     }

@@ -2,7 +2,7 @@
 mod common;
 
 use common::*;
-use skopos::{event::*, parse_events, store};
+use ichnos::{event::*, parse_events, store};
 use std::io::Cursor;
 
 #[test]
@@ -60,7 +60,7 @@ fn inconsistent_metadata_sequences_and_epochs_roll_back() {
 #[test]
 fn a_refused_first_import_creates_no_ledger() {
     let dir = tempfile::tempdir().unwrap();
-    let db = dir.path().join(".skopos").join("ledger.sqlite3");
+    let db = dir.path().join(".ichnos").join("ledger.sqlite3");
     let mut conflict = read("run", 1, "b.rs");
     conflict.step = 7;
     for batch in [
@@ -109,31 +109,31 @@ fn reject_unknown_fields_and_false_evidence() {
         "https://example.invalid/x",
         "",
     ] {
-        assert!(skopos::validation::event(&read("run", 1, path)).is_err());
+        assert!(ichnos::validation::event(&read("run", 1, path)).is_err());
     }
     let mut invalid = event.clone();
     let EventData::Read(ref mut data) = invalid.data else {
         unreachable!()
     };
     data.provenance.method = Method::OsTrace;
-    assert!(skopos::validation::event(&invalid).is_err());
+    assert!(ichnos::validation::event(&invalid).is_err());
     let mut invalid = event;
     let EventData::Read(ref mut data) = invalid.data else {
         unreachable!()
     };
     data.truncated = Some(true);
     data.delivered = Some(LineRange { start: 1, end: 10 });
-    assert!(skopos::validation::event(&invalid).is_err());
+    assert!(ichnos::validation::event(&invalid).is_err());
 }
 
 /// Only a drive or a URI scheme makes a colon foreign to a repository path. §FS-events.2
 #[test]
 fn a_colon_inside_a_file_name_is_a_repository_path() {
     for path in ["docs/notes:2026.md", "notes:2026.md", "ab:c", "a/C:/x"] {
-        let checked = skopos::validation::event(&read("run", 1, path));
+        let checked = ichnos::validation::event(&read("run", 1, path));
         assert!(checked.is_ok(), "{path}: {checked:?}");
     }
-    let refused = skopos::validation::event(&read("run", 1, "https://example.invalid/x"));
+    let refused = ichnos::validation::event(&read("run", 1, "https://example.invalid/x"));
     assert!(
         refused
             .unwrap_err()

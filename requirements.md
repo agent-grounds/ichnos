@@ -1,6 +1,6 @@
 # FS-events: versioned observations
 
-The `skopos.event.v1` JSONL contract records context acquisition without source
+The `ichnos.event.v1` JSONL contract records context acquisition without source
 contents. Unknown fields and unsupported schemas are errors. [§GOAL-evidence](docs/goals.md#goal-evidence-trustworthy-context-observations)
 
 ## 1. Identity and scope
@@ -73,7 +73,7 @@ reimported with explicit completion.
 
 The database schema is versioned. Unsupported versions fail without migration
 or overwrite. Queries open existing databases read-only, and a missing database
-is an actionable error. New databases default to `.skopos/ledger.sqlite3`.
+is an actionable error. New databases default to `.ichnos/ledger.sqlite3`.
 
 ## 2. CLI
 
@@ -139,7 +139,7 @@ after normalization. Store only the fields allowed by the event contract.
 # FS-praktor: import a praktor event stream
 
 Map the tool and context events of `praktor events`, version 1, onto
-`skopos.event.v1`. praktor reads the harness and keeps no content; skopos owns
+`ichnos.event.v1`. praktor reads the harness and keeps no content; ichnos owns
 the mapping and the repository facts, as praktor's roadmap ruled (open
 question 10). The stream carries no prompt, output or raw argument, so neither
 does the ledger. [§GOAL-evidence](docs/goals.md#goal-evidence-trustworthy-context-observations) [§FS-ledger.1](requirements.md#1-import-and-persistence)
@@ -163,7 +163,7 @@ says it was cut, and only whole sessions can be sealed.
 
 ## 2. Attribution
 
-praktor names no repository. skopos runs `git` in the session's directory: the
+praktor names no repository. ichnos runs `git` in the session's directory: the
 header's `cwd`, else a subagent's parent's directory in the same stream, else
 the rhei header's `checkout_root`. It opens no file a call names. `--moved
 FROM=TO`, repeatable, runs `git` under TO for a directory recorded under FROM,
@@ -242,7 +242,7 @@ summaries and completions belong to their run. Otherwise [§FS-ledger.1](require
 reimporting a stream adds nothing, and a changed one under a sealed run is
 rejected.
 
-The output, `skopos.import-praktor.v1`, gives inserted, duplicate and repeated
+The output, `ichnos.import-praktor.v1`, gives inserted, duplicate and repeated
 counts; whether the stream ended, praktor's exit code and whether it was cut;
 each imported session's run, task, agent, repository, worktree, revision and its source,
 whether it was whole and sealed, and its observation counts; and the unreadable
@@ -380,7 +380,7 @@ none.
 ## 4. Corpus summaries
 
 `corpus --repository REPO` with a revision selection sums the run reports of
-[§FS-analysis.1](requirements.md#1-per-run-reports) over the selected completed runs and emits `skopos.corpus.v1`.
+[§FS-analysis.1](requirements.md#1-per-run-reports) over the selected completed runs and emits `ichnos.corpus.v1`.
 Partial runs are excluded and counted in `excluded_incomplete_runs`: a changed
 snapshot is reimported under a new run ID and would otherwise count twice.
 Report the run count, distinct tasks, corpus totals, and summed import coverage.
@@ -415,7 +415,7 @@ zero samples or runs, without inventing observations. [§FS-events.3](requiremen
 ## 6. Preload candidates
 
 `preload --repository REPO`, with a revision selection, optional agents, an
-evidence selection ([§FS-analysis.2.1](requirements.md#21-evidence-selection)) and optional path classes ([§FS-analysis.8](requirements.md#8-path-classes)), emits `skopos.preload.v1`: how widely and how
+evidence selection ([§FS-analysis.2.1](requirements.md#21-evidence-selection)) and optional path classes ([§FS-analysis.8](requirements.md#8-path-classes)), emits `ichnos.preload.v1`: how widely and how
 early the selected sessions read each file. These are the observations a caller
 weighs before placing a file in a context prefix the samples would share; the
 report claims no saving, since that depends on prices, on where the prefix
@@ -450,7 +450,7 @@ with their share of the samples that read it. Report the counted reads' known
 returned bytes summed, the largest of them, and how many had none. A returned
 text may carry line numbers or a wrapper and may cover part of the file, so the
 largest is neither the file's size nor a bound on it; the ledger holds no file
-contents, and skopos opens none. For the report, give the samples, distinct
+contents, and ichnos opens none. For the report, give the samples, distinct
 tasks, the last steps' minimum, median and maximum over the
 `stepped_samples` that have one, and `distinct_files`, the files read before
 the minimum and the limit. Sort by samples descending, median first step
@@ -519,7 +519,7 @@ The map's line numbers hold for the revision it was taken at. `alignment` is
 `exact` only when `--revision` names that revision and no path class
 ([§FS-analysis.8](requirements.md#8-path-classes)) respelled a mapped read; otherwise it is `approximate`, since a
 run at another or an unknown revision, or a copy a class folded, may have read
-lines the map has since moved. Skopos never resolves a coordinate against a live
+lines the map has since moved. Ichnos never resolves a coordinate against a live
 checkout, and a Grund reference recorded at capture is evidence of its own, not
 consulted here.
 
@@ -587,7 +587,7 @@ answer. Abstain when uncertain about coordinates or usefulness; never fill a
 quota, reread files solely to produce feedback, or nominate required conventions
 merely because they were not mentioned in the answer. Record no source quotes.
 
-One `skopos.feedback.v1` JSONL record identifies the feedback, completed run,
+One `ichnos.feedback.v1` JSONL record identifies the feedback, completed run,
 repository, historical revision, reporting agent/session, and timestamp. Its
 `nominations` array may be empty: abstention is distinct from no feedback.
 Unknown fields are rejected. Ranks must be contiguous from 1, with at most five
@@ -613,7 +613,7 @@ file identity. Never open the live file to reconstruct historical coordinates.
 ## 3. Split-candidate report
 
 `split-candidates FILE --repository REPO --revision REV` reads feedback JSONL
-(`-` for stdin), joins it to the existing ledger, and emits `skopos.splits.v1`.
+(`-` for stdin), joins it to the existing ledger, and emits `ichnos.splits.v1`.
 Validate the whole input before reporting. This prototype keeps feedback in an
 explicit sidecar supplied by the caller, not in SQLite; it does not reopen sealed
 runs, contact agents, edit memory, or change any source file.

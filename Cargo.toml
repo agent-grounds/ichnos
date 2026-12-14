@@ -1,11 +1,11 @@
 [package]
-name = "skopos"
+name = "ichnos"
 version = "0.1.0-prototype"
 edition = "2024"
 rust-version = "1.85"
 description = "Observed context acquisition for grounded software agents"
 license = "MIT"
-repository = "https://github.com/agent-grounds/skopos"
+repository = "https://github.com/agent-grounds/ichnos"
 publish = false
 
 [dependencies]

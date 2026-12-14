@@ -1,12 +1,12 @@
-# GRUND-skopos: project memory needs empirical feedback
+# GRUND-ichnos: project memory needs empirical feedback
 
-Skopos supplies evidence for improving how software agents acquire project
+Ichnos supplies evidence for improving how software agents acquire project
 knowledge. Addressable specifications and small files are useful mechanisms;
 their effect on actual tasks must still be measured. The project is an
 experiment, with no established claim of cost savings or improved correctness.
 
 Grund owns declared knowledge and its citations. Rhei owns workflow identity,
-outcomes, and measured accounting. Fissile owns file-size gates. Skopos owns
+outcomes, and measured accounting. Fissile owns file-size gates. Ichnos owns
 observations of context acquisition and derived, explicitly noncausal reports.
 The checked repository remains the memory; the local ledger is evidence.
 

@@ -1,6 +1,6 @@
 //! A section map as grund 0.23.0 prints it, shared by the map and join tests. §FS-analysis.7
 
-use skopos::sections::Extent;
+use ichnos::sections::Extent;
 
 pub const SPEC: &str = "requirements.md";
 

@@ -120,7 +120,7 @@ pub fn run(events: &[Event], id: &str) -> Result<RunReport> {
         .first()
         .with_context(|| format!("run {id} not found"))?;
     let mut result = RunReport {
-        schema: "skopos.report.v1",
+        schema: "ichnos.report.v1",
         run_id: id.to_string(),
         task_id: first.task_id.clone(),
         repository: first.repository.clone(),

@@ -3,10 +3,10 @@ mod common;
 
 use common::sections::{MAP, SPEC};
 use common::*;
-use skopos::classes::Classes;
-use skopos::event::*;
-use skopos::sections::{self, Options};
-use skopos::selection::{Evidence, Revisions, Scope};
+use ichnos::classes::Classes;
+use ichnos::event::*;
+use ichnos::sections::{self, Options};
+use ichnos::selection::{Evidence, Revisions, Scope};
 
 fn ranged(
     mut event: Event,
@@ -46,7 +46,7 @@ fn fixture() -> Vec<Event> {
     idle.data = EventData::Edit { path: "x".into() };
     events.extend(complete(vec![idle]));
     events.push(read("partial", 1, SPEC));
-    skopos::validation::history(&events).unwrap();
+    ichnos::validation::history(&events).unwrap();
     events
 }
 
@@ -69,7 +69,7 @@ fn reads_overlap_the_coordinates_their_ranges_touch() {
     let map = sections::parse_map(MAP.as_bytes()).unwrap();
     let joined =
         sections::join(&fixture(), &map, &exact(), &options(Evidence::Returned, 1)).unwrap();
-    assert_eq!(joined.schema, "skopos.sections.v1");
+    assert_eq!(joined.schema, "ichnos.sections.v1");
     assert_eq!((joined.samples, joined.alignment), (3, "exact"));
     assert_eq!(
         (joined.mapped_reads, joined.unmapped_reads),
